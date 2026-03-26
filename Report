@@ -1,0 +1,119 @@
+CAPSTONE PROJECT REPORT  
+Money Manager App  
+Student: Shriya   
+Institution: JIMS Sector-5  
+Date: 27 March 2026  
+
+1. INTRODUCTION  
+This project is a Money Manager Web Application built with HTML, CSS, and JavaScript. The application aims to help users manage their personal finances by tracking income and expenses, categorizing transactions, and providing financial summaries. It was created as a capstone project to apply the web development concepts learned throughout the course.  
+
+2. IMPLEMENTATION  
+2.1 Project Structure  
+The project consists of three separate files, which is standard practice in development:  
+- index.html: Contains the structure and layout of the application  
+- style.css: Contains all the styling, colors, and responsive design  
+- app.js: Contains the logic, OOP classes, and functionality  
+
+2.2 HTML (index.html)  
+The HTML file uses semantic elements like <header>, <main>, <section>, and <table> to ensure proper structure and accessibility. ARIA labels were added to important sections to enhance accessibility. The page includes a header with the app logo and buttons, summary cards, a filter bar, a transaction history table, chart sections, and two modal popups—one for adding or editing transactions and one for confirming deletions.  
+
+2.3 CSS (style.css)  
+The CSS file features custom properties (CSS variables) defined in :root for consistent theming across the application. The design follows a dark theme with a subtle grid background. Flexbox and CSS Grid were applied for responsive layouts. The application works on mobile, tablet, and desktop screens, thanks to media queries. Smooth transitions and hover effects were added to buttons and cards to improve the user experience. Google Fonts (Syne and DM Sans) were imported for better typography.  
+
+2.4 JavaScript (app.js)  
+The JavaScript file is the core of the application. It was written using Object-Oriented Programming principles with ES6 Classes. The following classes were created:  
+a) Transaction Class  
+Represents a single financial transaction as an object. Each transaction stores an ID, amount, date, category, sub-category, description, and creation timestamp.  
+
+b) TransactionManager Class  
+Handles all data operations including Create, Read, Update, and Delete. It manages saving and loading data from localStorage and includes methods for filtering, sorting, calculating totals, and exporting data to CSV format.  
+
+c) Validator Class  
+This class is dedicated to form validation. It has static methods that validate each form field: amount (must be numeric and non-zero), date (cannot be a future date), category (radio button must be selected), sub-category (dropdown must have a selection), and description (optional but limited to 100 characters).  
+
+d) UIController Class  
+Manages all DOM manipulation and event handling. It connects the TransactionManager and Validator classes to the actual HTML elements. It handles opening and closing modals, rendering the table, updating summary cards, rendering charts using Chart.js, and displaying toast notifications.  
+
+2.5 Core Features Implemented  
+- Add Transaction: Users can add a transaction with the amount, date, category (Income/Expense via radio button), sub-category (dropdown), and an optional description.  
+- View Transactions: All transactions are displayed in a table showing the date, category, sub-category, description, amount, and action buttons.  
+- Edit Transaction: Clicking the Edit button pre-fills the form modal with existing data. Users can modify and save changes, which update immediately in the UI and localStorage.  
+- Delete Transaction: Clicking Delete shows a confirmation popup before permanently removing the transaction from the UI and localStorage.  
+- Filter & Sort: Users can filter transactions by category, sub-category, and date range. Sorting options include newest to oldest and highest to lowest amount.  
+- Financial Summary: The dashboard shows Total Income, Total Expenses, and Net Balance, all calculated dynamically.  
+- Data Persistence: All transactions are stored as JSON objects in localStorage and are loaded automatically when the page is refreshed.  
+- Charts (Bonus): A doughnut chart visualizes expense distribution by sub-category. A bar chart compares total income and total expense. Both are created using Chart.js.  
+- CSV Export (Bonus): Users can download all transaction data as a .csv file with a single click.  
+- Form Validation: All fields are validated before submission. Error messages appear next to the invalid field, invalid fields are highlighted with a red border, and form submission is blocked if validation fails. Runtime errors are handled using try...catch blocks throughout the code.  
+
+3. CHALLENGES FACED  
+3.1 Understanding OOP in JavaScript  
+One of the main challenges was structuring the application using Object-Oriented Programming with ES6 Classes. I was accustomed to writing JavaScript in a procedural style, so thinking in terms of classes, constructors, and methods was new to me. I referred to my class notes from the "Introduction to Object-Oriented Programming" and "ES6 Classes, Prototypes, and Inheritance" lectures to grasp how to define classes and use the constructor method. I also watched YouTube videos on ES6 classes and real-world OOP examples to learn how to break a project into multiple classes. ChatGPT helped me understand how to call methods from one class inside another, such as calling TransactionManager methods from within UIController.  
+
+3.2 localStorage and JSON  
+Learning how to save and retrieve data from localStorage was tricky at first. Data needs to be converted to a string using JSON.stringify before saving and parsed back using JSON.parse when reading. I referred to my class notes from the "Local Storage: Storing and Retrieving Data in the Browser" lecture, which explained this concept clearly. I also watched a practical example of a to-do app using localStorage on YouTube to see it in action.  
+
+3.3 Dynamic DOM Manipulation  
+Building the transaction table rows dynamically with JavaScript instead of hardcoding HTML was challenging. I had to use innerHTML, createElement, and appendChild correctly. My class notes from the "DOM Manipulation" lecture and "Activity Session: DOM and Event Handling" were very helpful. I also asked ChatGPT to explain why event listeners added inside loops weren't working correctly and learned about event delegation.  
+
+3.4 Form Validation Logic  
+Writing effective validation for every field, especially showing error messages next to the right field and adding a red border only to the invalid input, was more complex than I expected. I referred to my class notes from the "Regular Expressions and Form Validations" lecture and the "Activity Session: Apply Validations on Registration Form." YouTube tutorials on JavaScript form validation were also valuable for understanding how to structure the validation logic.  
+
+3.5 Integrating Chart.js  
+I had never used Chart.js before. Figuring out how to set it up, pass data to it, and destroy old chart instances before rendering new ones to avoid overlapping charts posed challenges. I watched YouTube tutorials specifically focused on Chart.js doughnut and bar charts. ChatGPT also helped clarify the configuration options like tooltips, legends, and responsive settings.  
+
+3.6 Responsive Design  
+Getting the layout to work properly on both mobile and desktop using media queries required several rounds of testing and adjustments. I referred to my class notes from the "Flexbox in CSS" and "HTML5 Layout" lectures. I also watched examples of responsive dashboard layouts on YouTube.  
+
+4. KEY LEARNINGS  
+4.1 Object-Oriented Programming Makes Code Organized  
+Using OOP to structure the project made the code cleaner and easier to manage. Having separate classes for Transaction, TransactionManager, Validator, and UIController meant each part of the code had one clear responsibility. This is known as the Single Responsibility Principle. If there was a bug in the validation logic, I only had to examine the Validator class.  
+
+4.2 localStorage is Powerful for Client-Side Apps  
+I learned how to keep data in the browser without needing a server or database. Using localStorage with JSON.stringify and JSON.parse is a simple yet effective way to create apps that remember data between sessions.  
+
+4.3 Separating HTML, CSS, and JavaScript  
+By keeping the three files separate, the project was much easier to work on. Changes to the styling did not affect the logic, and changes to the structure did not disrupt the JavaScript. This separation of concerns is a best practice in web development.  
+
+4.4 Error Handling is Important  
+Using try...catch blocks throughout the JavaScript code taught me that real applications must handle unexpected errors gracefully. Instead of crashing, the app shows a helpful error message, and the developer can check the error in the console.  
+
+4.5 Validation Improves User Experience  
+Having proper form validation, with clear error messages and visual feedback like red borders, makes the application more user-friendly. I learned that validation should never fail silently; the user must know what went wrong and where.  
+
+4.6 Reading Documentation and Seeking Help is Normal  
+This project taught me that looking up information is a common part of development. I used my class notes as a foundation, YouTube videos for visual and practical understanding, and ChatGPT for quick explanations when I got stuck. Combining multiple learning resources gave me a much better grasp than any single source alone.  
+
+4.7 Breaking a Big Project into Small Parts
+At first the entire project felt overwhelming. I learned to break it down into
+small steps — first build the HTML structure, then style it, then add one
+feature at a time in JavaScript. This approach made the project manageable
+and helped me track progress clearly.
+
+
+5. REFERENCES AND RESOURCES USED
+  - Class Notes: Introduction to Web Development, HTML and CSS (Purplehills Tech)
+  - Class Notes: JavaScript Fundamentals, DOM Manipulation and Event Handling
+  - Class Notes: Advanced JavaScript (ES6, Local Storage, Error Handling)
+  - Class Notes: OOP and Webpack Bundling
+  - YouTube: ES6 Classes and OOP in JavaScript tutorials
+  - YouTube: localStorage in JavaScript tutorials
+  - YouTube: Chart.js beginners guide (doughnut and bar charts)
+  - YouTube: JavaScript Form Validation tutorials
+  - YouTube: Responsive CSS layouts with Flexbox and Grid
+  - ChatGPT: Used for quick clarifications, debugging help, and understanding
+    specific JavaScript concepts like event delegation, class method calls,
+    and Chart.js configuration options
+  - Chart.js Official Documentation: https://www.chartjs.org/docs/
+  - MDN Web Docs: https://developer.mozilla.org (for HTML, CSS, JS reference)
+
+
+6. CONCLUSION
+Building this Money Manager App was a challenging but very rewarding experience.
+It helped me apply everything I learned in the course — from basic HTML
+structure and CSS styling to advanced JavaScript concepts like OOP, DOM
+manipulation, event handling, local storage, form validation, and error handling.
+The project also taught me how to work with external libraries like Chart.js
+and how to structure a real-world web application across multiple files.
+I am confident that the skills I developed through this project will be
+useful in my future work as a web developer.
